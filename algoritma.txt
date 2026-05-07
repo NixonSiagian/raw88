@@ -1,0 +1,88 @@
+1.  Mulai
+
+2.  Siapkan data array berisi 60 data menu makanan
+    (nama, kalori, protein, karbo, lemak, kategori waktu makan)
+
+3.  Tampilkan judul program
+
+4.  Set variabel lanjut = True
+
+5.  Selama lanjut bernilai True, lakukan langkah 6 sampai 24:
+
+6.      Input nama, usia, jenis_kelamin, berat_badan, tinggi_badan,
+        level_aktivitas, tujuan_diet dari pengguna
+
+7.      Hitung BMI:
+        tinggi_m = tinggi_badan / 100
+        BMI      = berat_badan / (tinggi_m × tinggi_m)
+
+8.      Tentukan kategori BMI:
+        Jika BMI < 18.5  → "Kekurangan Berat Badan"
+        Jika BMI < 25.0  → "Normal"
+        Jika BMI < 30.0  → "Kelebihan Berat Badan"
+        Selainnya        → "Obesitas"
+
+9.      Hitung BMR (Basal Metabolic Rate) dengan rumus Harris-Benedict:
+        Jika jenis_kelamin = Laki-laki:
+            BMR = 88.362 + (13.397 × berat) + (4.799 × tinggi) − (5.677 × usia)
+        Jika jenis_kelamin = Perempuan:
+            BMR = 447.593 + (9.247 × berat) + (3.098 × tinggi) − (4.330 × usia)
+
+10.     Hitung TDEE (Total Daily Energy Expenditure):
+        Tentukan faktor aktivitas berdasarkan level_aktivitas (1.2 / 1.375 / 1.55 / 1.725 / 1.9)
+        TDEE = BMR × faktor_aktivitas
+
+11.     Tentukan target kalori harian berdasarkan tujuan_diet:
+        Jika tujuan = 1 (Turun BB)  → target = TDEE − 400
+        Jika tujuan = 2 (Jaga BB)   → target = TDEE
+        Jika tujuan = 3 (Naik BB)   → target = TDEE + 400
+
+12.     Tentukan batas kalori per waktu makan:
+        Sarapan     = target × 25%
+        Makan Siang = target × 35%
+        Makan Malam = target × 30%
+        Camilan     = target × 10%
+
+13.     Set list rekomendasi = kosong
+
+14.     Untuk setiap waktu makan (Sarapan, Makan Siang, Makan Malam, Camilan):
+
+15.         Hitung rentang kalori yang diperbolehkan:
+            kalori_min = batas_kalori × 75%
+            kalori_max = batas_kalori × 125%
+
+16.         Set list kandidat = kosong
+
+17.         Untuk setiap menu di dalam database_menu:
+                Jika kategori menu = waktu makan saat ini
+                DAN kalori menu berada di antara kalori_min dan kalori_max:
+                    Tambahkan menu ke dalam list kandidat
+
+18.         Jika list kandidat masih kosong:
+                Ambil semua menu dengan kategori waktu makan yang sesuai
+                Pilih menu yang kalorinya paling mendekati batas_kalori
+                Masukkan menu tersebut ke dalam list kandidat
+
+19.         Pilih satu menu secara acak dari list kandidat
+
+20.         Tambahkan menu terpilih ke dalam list rekomendasi
+
+21.     Jika list rekomendasi kosong:
+            Tampilkan pesan "Tidak ada menu yang sesuai"
+        Selainnya:
+            Tampilkan hasil analisis (BMI, BMR, TDEE, target kalori)
+            Tampilkan rekomendasi menu untuk setiap waktu makan
+            Hitung dan tampilkan total kalori, protein, karbo, lemak
+            Bandingkan total kalori dengan target:
+                Jika selisih ≤ 100    → "Sesuai target"
+                Jika total < target   → "Kurang ... kcal dari target"
+                Jika total > target   → "Lebih ... kcal dari target"
+
+22.     Tanya pengguna: "Analisis untuk orang lain? (y/n)"
+
+23.     Jika jawaban bukan "y":
+            Set lanjut = False (hentikan perulangan)
+
+24. Tampilkan pesan "Terima kasih! Program selesai."
+
+25. Selesai
